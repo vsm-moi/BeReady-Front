@@ -1,17 +1,12 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
 import {IonicModule} from "@ionic/angular";
-import { addIcons } from 'ionicons';
-import { heart, person, personAdd, home, people, chatbubbles, ribbon, cog } from 'ionicons/icons';
+import {LoginComponent} from "./pages/login/login.component";
 
 @Component({
   selector: 'app-root',
-    imports: [RouterOutlet, IonicModule],
+    imports: [IonicModule, LoginComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-    constructor() {
-        addIcons({ heart, personAdd, person, home, people, chatbubbles, ribbon, cog });
-    }
 }
