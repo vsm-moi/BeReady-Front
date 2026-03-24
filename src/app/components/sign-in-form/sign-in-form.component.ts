@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, output} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
 import {IonicModule} from "@ionic/angular";
 
@@ -12,7 +12,6 @@ import {IonicModule} from "@ionic/angular";
     ]
 })
 export class SignInFormComponent {
-
     loginForm: FormGroup = new FormGroup({
         username: new FormControl<string>(null, [Validators.required]),
         password: new FormControl<string>(null, [Validators.required])

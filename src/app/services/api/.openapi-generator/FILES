@@ -23,6 +23,7 @@ model/create-message-dto.ts
 model/create-user-dto.ts
 model/create-user-group-dto.ts
 model/delete-friend-request.ts
+model/error-response.ts
 model/get-achievement-dto.ts
 model/get-designation-dto.ts
 model/get-friend-dto.ts
