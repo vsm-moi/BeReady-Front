@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
-import {IonButton, IonInput, IonInputPasswordToggle, IonItem, IonLabel} from "@ionic/angular/standalone";
+import {IonicModule} from "@ionic/angular";
 
 @Component({
     selector: 'app-login-form',
@@ -8,11 +8,7 @@ import {IonButton, IonInput, IonInputPasswordToggle, IonItem, IonLabel} from "@i
     styleUrls: ['./login-form.component.scss'],
     imports: [
         ReactiveFormsModule,
-        IonButton,
-        IonInput,
-        IonInputPasswordToggle,
-        IonItem,
-        IonLabel
+        IonicModule
     ]
 })
 export class LoginFormComponent {
