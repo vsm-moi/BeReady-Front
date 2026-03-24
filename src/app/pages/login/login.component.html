@@ -9,7 +9,11 @@
     @if (authState()) {
         <app-sign-in-form class="mb-9" #loginForm></app-sign-in-form>
 
-        <ion-button class="w-10/12 mt-0 border-0" color="primary" (click)="connectUser()">
+        @if (errorMessage()) {
+            <p class="text-red-400">{{ errorMessage() }}</p>
+        }
+
+        <ion-button class="w-10/12 mt-0 border-0" color="primary" (click)="connectUser()" (touchstart)="connectUser()">
             <p class="text-white font-bold m-0">Se connecter</p>
         </ion-button>
 
@@ -22,7 +26,7 @@
         <app-sign-on-form #userForm></app-sign-on-form>
     }
 
-    <ion-button class="w-10/12 mt-0" color="secondary" (click)="createAccount()">
+    <ion-button class="w-10/12 mt-0" color="secondary" (click)="createAccount()" (touchstart)="createAccount()">
         <p class="text-black font-bold m-0">Créer un compte</p>
     </ion-button>
 </div>

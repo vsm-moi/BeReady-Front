@@ -19,4 +19,6 @@ export class SignOnFormComponent {
         email: new FormControl<string>(null, [Validators.required]),
         password: new FormControl<string>(null, [Validators.required]),
     })
+
+    //TODO: Message d'erreur comme pour login
 }
