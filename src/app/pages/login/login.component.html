@@ -3,17 +3,13 @@
 
     <p class="text-gray-500 text-sm text-center w-3/5 leading-snug relative">
         Prêt à défier tes amis et prouver que t’es le meilleur ?
-        <img src="blob.svg" class="absolute -top-150 -left-50 -right-50 max-w-[200vw] -z-1">
+        <img src="blob.svg" class="absolute -top-150 -left-50 -right-50 max-w-[200vw] -z-10">
     </p>
 
     @if (authState()) {
         <app-sign-in-form class="mb-9" #loginForm></app-sign-in-form>
 
-        @if (errorMessage()) {
-            <p class="text-red-400">{{ errorMessage() }}</p>
-        }
-
-        <ion-button class="w-10/12 mt-0 border-0" color="primary" (click)="connectUser()" (touchstart)="connectUser()">
+        <ion-button class="w-10/12 mt-0 border-0" color="primary" (touchstart)="connectUser()">
             <p class="text-white font-bold m-0">Se connecter</p>
         </ion-button>
 
@@ -26,7 +22,7 @@
         <app-sign-on-form #userForm></app-sign-on-form>
     }
 
-    <ion-button class="w-10/12 mt-0" color="secondary" (click)="createAccount()" (touchstart)="createAccount()">
+    <ion-button class="w-10/12 mt-0" color="secondary" (touchstart)="createAccount()">
         <p class="text-black font-bold m-0">Créer un compte</p>
     </ion-button>
 </div>
