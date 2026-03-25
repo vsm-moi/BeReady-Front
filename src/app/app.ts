@@ -1,10 +1,9 @@
 import {Component} from '@angular/core';
 import {IonicModule} from "@ionic/angular";
-import {RouterOutlet} from "@angular/router";
 
 @Component({
     selector: 'app-root',
-    imports: [IonicModule, RouterOutlet],
+    imports: [IonicModule],
     templateUrl: './app.html',
     styleUrl: './app.css'
 })
