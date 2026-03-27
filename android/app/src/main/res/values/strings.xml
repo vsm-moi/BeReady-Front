@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BeReadyFrontend</string>
+    <string name="title_activity_main">BeReadyFrontend</string>
+    <string name="package_name">com.mesc.beready</string>
+    <string name="custom_url_scheme">com.mesc.beready</string>
+</resources>

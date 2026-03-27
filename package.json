@@ -28,6 +28,9 @@
     "@angular/forms": "^20.3.0",
     "@angular/platform-browser": "^20.3.0",
     "@angular/router": "^20.3.0",
+    "@capacitor/android": "^8.3.0",
+    "@capacitor/angular": "^2.0.3",
+    "@capacitor/core": "latest",
     "@ionic/angular": "^8.8.1",
     "@openapitools/openapi-generator-cli": "^2.30.2",
     "@tailwindcss/postcss": "^4.2.1",
@@ -42,6 +45,7 @@
     "@angular/build": "^20.3.9",
     "@angular/cli": "^20.3.9",
     "@angular/compiler-cli": "^20.3.0",
+    "@capacitor/cli": "latest",
     "@ionic/angular-toolkit": "latest",
     "typescript": "~5.9.2"
   }
