@@ -1,8 +1,8 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {IonicModule, ToastController} from "@ionic/angular";
 import {closeCircleOutline} from 'ionicons/icons';
 import {addIcons} from "ionicons";
-import {FriendsService, GetFriendDto} from "../../services/api";
+import {FriendsService} from "../../services/api";
 import {firstValueFrom} from "rxjs";
 import {FriendsStateService} from "../../services/friends-state";
 
@@ -65,3 +65,4 @@ export class FriendsListComponent implements OnInit {
 }
 
 //TODO : QUAND ON CLIQUE SUR UN JOUEUR ON PEUT VOIR SA PAGE (VAUT AUSSI POUR CLASSEMENT
+//TODO: PB DE DISPLAY DE POINTS APRES AJOUT JE CROIS

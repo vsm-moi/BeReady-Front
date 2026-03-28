@@ -44,7 +44,6 @@ export class FriendRequestComponent implements OnInit {
             });
             await toast.present();
         }
-        console.log(this.friendsState.requests());
     }
 
     async acceptRequest(request: GetFriendRequestDto) {
