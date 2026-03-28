@@ -1,0 +1,55 @@
+<ion-searchbar
+        [(ngModel)]="query"
+        placeholder="Rechercher par pseudo..."
+        show-cancel-button="focus"
+        (ionInput)="filterUsers()"
+        (ionCancel)="resetSearch()"
+        (ionBlur)="onBlur()"
+        style="--ion-color-primary: #0054E9;">
+</ion-searchbar>
+
+@if (isActive()) {
+    <div class="rounded-3xl px-5 ml-3 mr-3 mb-4 bg-white font-mono border-1 border-gray-300 overflow-auto">
+        @if (results().length > 0) {
+            <ion-list>
+                @for (result of results(); track result; let i = $index) {
+                    @if (i == results().length - 1) {
+                        <ion-item lines="none">
+                            <ion-avatar slot="start" class="w-5 h-5">
+                                <img alt="Silhouette of a person's head"
+                                     src="https://ionicframework.com/docs/img/demos/avatar.svg"/>
+                            </ion-avatar>
+                            <ion-label class="text-xs font-mono font-bold">{{ result.username }}</ion-label>
+                            <ion-label class="text-xs font-mono text-gray-400">{{ result.getUserStatsDto.score }}
+                                <em>pts</em>
+                            </ion-label>
+                            <ion-button fill="clear" (touchstart)="addFriend(result.id)">
+                                <ion-icon slot="icon-only" name="send" class="text-green-700 text-2xl"></ion-icon>
+                            </ion-button>
+                        </ion-item>
+                    } @else {
+                        <ion-item lines="full">
+                            <ion-avatar slot="start" class="w-5 h-5">
+                                <img alt="Silhouette of a person's head"
+                                     src="https://ionicframework.com/docs/img/demos/avatar.svg"/>
+                            </ion-avatar>
+                            <ion-label class="text-xs font-mono font-bold">{{ result.username }}</ion-label>
+                            <ion-label class="text-xs font-mono text-gray-400">{{ result.getUserStatsDto.score }}
+                                <em>pts</em>
+                            </ion-label>
+                            <ion-button fill="clear" (touchstart)="addFriend(result.id)">
+                                <ion-icon slot="icon-only" name="send" class="text-green-700 text-2xl"></ion-icon>
+                            </ion-button>
+                        </ion-item>
+                    }
+                }
+            </ion-list>
+        } @else {
+            <div class="flex justify-center items-center">
+                <p class="text-center text-sm italic text-gray-500 font-serif">
+                    Aucun résultat
+                </p>
+            </div>
+        }
+    </div>
+}
