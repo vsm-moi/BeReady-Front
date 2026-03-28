@@ -1,9 +1,9 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {IonicModule, ToastController} from "@ionic/angular";
 import {checkmarkCircleOutline, closeCircleOutline} from 'ionicons/icons';
 import {addIcons} from "ionicons";
 import {PipeComponent} from "../pipe/pipe.component";
-import {FriendsService, GetFriendDto, GetFriendRequestDto} from "../../services/api";
+import {FriendsService, GetFriendRequestDto} from "../../services/api";
 import {firstValueFrom} from "rxjs";
 import {FriendsStateService} from "../../services/friends-state";
 
