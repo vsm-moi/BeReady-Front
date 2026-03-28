@@ -80,7 +80,7 @@ export class SearchFriendComponent implements OnInit {
             await toast.present();
         } catch (e) {
             const toast = await this.toastCtrl.create({
-                message: 'Erreur lors de l\'ajout d\'amis',
+                message: 'Vous êtes déjà ami avec cette personne',
                 duration: 2000,
                 color: 'danger'
             });
