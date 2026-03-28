@@ -1,9 +1,7 @@
-export * from './accept-friend-request';
 export * from './create-group-dto';
 export * from './create-message-dto';
 export * from './create-user-dto';
 export * from './create-user-group-dto';
-export * from './delete-friend-request';
 export * from './error-response';
 export * from './get-achievement-dto';
 export * from './get-designation-dto';
@@ -27,7 +25,6 @@ export * from './patch-user-designation-dto';
 export * from './patch-user-password-dto';
 export * from './random-challenge-proof-request';
 export * from './refresh-token-dto';
-export * from './reject-friend-request';
 export * from './update-user-dto';
 export * from './user-proof-request';
 export * from './user-vote-request';

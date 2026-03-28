@@ -26,7 +26,7 @@ export class RankingComponent implements OnInit {
         const loading = await this.loadCtrl.create({
             message: 'Chargement...',
             duration: 1000,
-            spinner: 'circles'
+            spinner: 'lines-sharp-small'
         });
         await loading.present();
 

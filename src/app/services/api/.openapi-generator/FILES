@@ -17,12 +17,10 @@ configuration.ts
 encoder.ts
 git_push.sh
 index.ts
-model/accept-friend-request.ts
 model/create-group-dto.ts
 model/create-message-dto.ts
 model/create-user-dto.ts
 model/create-user-group-dto.ts
-model/delete-friend-request.ts
 model/error-response.ts
 model/get-achievement-dto.ts
 model/get-designation-dto.ts
@@ -47,7 +45,6 @@ model/patch-user-designation-dto.ts
 model/patch-user-password-dto.ts
 model/random-challenge-proof-request.ts
 model/refresh-token-dto.ts
-model/reject-friend-request.ts
 model/update-user-dto.ts
 model/user-proof-request.ts
 model/user-vote-request.ts
