@@ -43,5 +43,3 @@ export class RankingComponent implements OnInit {
         }
     }
 }
-
-//TODO: FAIRE NOS SERVICES POUR TOAST ET LOADING
