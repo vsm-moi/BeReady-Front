@@ -1,8 +1,8 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { IonicModule, LoadingController, ToastController } from "@ionic/angular";
+import {Component, inject, OnInit, signal} from '@angular/core';
+import {IonicModule, LoadingController, ToastController} from "@ionic/angular";
 import {FriendsService, GetUserDto, UsersService} from "../../services/api";
-import { firstValueFrom } from "rxjs";
-import { FormsModule } from "@angular/forms";
+import {firstValueFrom} from "rxjs";
+import {FormsModule} from "@angular/forms";
 
 @Component({
     selector: 'app-search-friend',
