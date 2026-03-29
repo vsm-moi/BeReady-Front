@@ -10,6 +10,6 @@
 
 
 export interface RandomChallengeProofRequest { 
-    proof?: string | null;
+    proof?: Blob | null;
 }
 

@@ -14,5 +14,6 @@ export interface GetRandomChallengeDto {
     libelle?: string | null;
     duration?: number;
     isAlreadyPast?: boolean;
+    generatedAt?: string | null;
 }
 

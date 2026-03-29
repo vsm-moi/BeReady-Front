@@ -10,6 +10,6 @@
 
 
 export interface UserProofRequest { 
-    proof?: string | null;
+    proof?: Blob | null;
 }
 
