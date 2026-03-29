@@ -4,7 +4,7 @@
             Title
         </h3>
         <span class="col-span-1 text-right text-xs font-extrabold text-yellow-900 bg-amber-50 px-2 py-1 rounded-lg">
-          +8 pts
+          {{ tag() }}
         </span>
     </div>
     <p class="text-[11px] text-gray-500 leading-relaxed">Description</p>
@@ -18,7 +18,7 @@
                     fill="clear"
                     class="m-0 p-0 min-h-0 text-[11px] font-black bg-black text-white rounded-3xl"
                     style="--padding-top: 4px; --padding-bottom: 4px;">
-                Voir ⭢
+                {{ action() }}
             </ion-button>
         </div>
     </div>

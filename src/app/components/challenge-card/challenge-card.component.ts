@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, input} from '@angular/core';
 import {IonicModule} from "@ionic/angular";
 
 @Component({
@@ -9,10 +9,8 @@ import {IonicModule} from "@ionic/angular";
         IonicModule
     ]
 })
-export class ChallengeCardComponent  implements OnInit {
-
-  constructor() { }
-
-  ngOnInit() {}
-
+export class ChallengeCardComponent {
+    action = input.required<string>();
+    tag = input.required<string>();
+    color = input.required<string>();
 }
