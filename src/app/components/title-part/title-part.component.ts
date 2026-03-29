@@ -10,5 +10,7 @@ import {IonicModule} from "@ionic/angular";
     ]
 })
 export class TitlePartComponent {
-    textInfo = input.required<string>();
+    textInfo = input('', {
+        transform: (x: string) => x.toUpperCase()
+    });
 }

@@ -10,9 +10,23 @@
                 <ion-icon slot="icon-only" name="add"></ion-icon>
             </ion-button>
         </ion-buttons>
-        <ion-title>BeReady</ion-title>
+        <ion-title class="font-mono">BeReady</ion-title>
     </ion-toolbar>
 </ion-header>
 
 <ion-content style="--background: #f7f6f2;">
+    <div class="mt-4">
+        <app-title-part textInfo="Défi bonus du jour"></app-title-part>
+        <app-challenge-card></app-challenge-card>
+    </div>
+
+    <div class="mt-4">
+        <app-title-part textInfo="Vote en attente"></app-title-part>
+        <app-challenge-card></app-challenge-card>
+    </div>
+
+    <div class="mt-4">
+        <app-title-part textInfo="Défis en cours"></app-title-part>
+        <app-challenge-card></app-challenge-card>
+    </div>
 </ion-content>
