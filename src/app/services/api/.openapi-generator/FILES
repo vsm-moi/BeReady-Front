@@ -43,7 +43,6 @@ model/login-dto.ts
 model/models.ts
 model/patch-user-designation-dto.ts
 model/patch-user-password-dto.ts
-model/random-challenge-proof-request.ts
 model/refresh-token-dto.ts
 model/update-user-dto.ts
 model/user-proof-request.ts

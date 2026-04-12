@@ -23,7 +23,6 @@ export * from './get-user-stats-dto';
 export * from './login-dto';
 export * from './patch-user-designation-dto';
 export * from './patch-user-password-dto';
-export * from './random-challenge-proof-request';
 export * from './refresh-token-dto';
 export * from './update-user-dto';
 export * from './user-proof-request';
