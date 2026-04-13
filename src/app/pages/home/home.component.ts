@@ -1,9 +1,9 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {IonicModule, ToastController} from "@ionic/angular";
-import { addIcons } from "ionicons";
-import { walkOutline, addOutline } from "ionicons/icons";
-import { TitlePartComponent } from "../../components/title-part/title-part.component";
-import { ChallengeCardComponent } from "../../components/challenge-card/challenge-card.component";
+import {addIcons} from "ionicons";
+import {walkOutline, addOutline} from "ionicons/icons";
+import {TitlePartComponent} from "../../components/title-part/title-part.component";
+import {ChallengeCardComponent} from "../../components/challenge-card/challenge-card.component";
 import * as signalR from '@microsoft/signalr';
 import {GetRandomChallengeDto, RandomchallengesService} from "../../services/api";
 import {firstValueFrom} from "rxjs";
@@ -55,8 +55,7 @@ export class HomeComponent implements OnInit {
         try {
             const randomChallenge = await firstValueFrom(this.randomChallengeService.generateRandomChallengeEndpoint());
             this.randomChallenge.set(randomChallenge);
-        }
-        catch {
+        } catch {
             const toast = await this.toastCtrl.create({
                 message: 'Impossible de générer un défi aléatoire',
                 duration: 2000,
