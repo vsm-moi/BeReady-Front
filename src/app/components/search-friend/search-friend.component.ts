@@ -28,11 +28,11 @@ export class SearchFriendComponent implements OnInit {
     async ngOnInit() {
         const loading = await this.loadCtrl.create({
             message: 'Chargement...',
-            duration: 1000,
             spinner: 'lines-sharp-small'
         });
         await loading.present();
         await this.fetchUsers();
+        await loading.dismiss();
     }
 
     async fetchUsers() {
