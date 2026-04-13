@@ -22,6 +22,10 @@ export class RankingComponent implements OnInit {
         await this.fetchUsers();
     }
 
+    async ionViewWillEnter() {
+        await this.fetchUsers();
+    }
+
     async fetchUsers() {
         const loading = await this.loadCtrl.create({
             message: 'Chargement...',
