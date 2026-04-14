@@ -18,5 +18,5 @@ addIcons({
 })
 export class SettingsOptionsComponent {
 
-    options = [1, 2, 3, 4, 5];
+    options = [1, 2, 3, 4, 5, 6];
 }
