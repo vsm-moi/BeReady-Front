@@ -1,19 +1,18 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {IonicModule, ToastController} from "@ionic/angular";
 import {addIcons} from "ionicons";
-import {personOutline, addOutline, logOutOutline, settingsOutline, chevronForwardOutline, swapHorizontalOutline} from "ionicons/icons";
+import {personOutline, addOutline, settingsOutline} from "ionicons/icons";
 import {TitlePartComponent} from "../../components/title-part/title-part.component";
 import {ChallengeCardComponent} from "../../components/challenge-card/challenge-card.component";
 import {GetRandomChallengeDto, GetUserDetailsDto, RandomchallengesService, UsersService} from "../../services/api";
 import {firstValueFrom} from "rxjs";
+import {SettingsOptionsComponent} from "../../components/settings-options/settings-options.component";
+import {GenericUserInfoComponent} from "../../components/generic-user-info/generic-user-info.component";
 
 addIcons({
     'profile': personOutline,
     'add': addOutline,
     'settings': settingsOutline,
-    'logout': logOutOutline,
-    'chevron': chevronForwardOutline,
-    'swap': swapHorizontalOutline,
 });
 
 @Component({
@@ -23,7 +22,9 @@ addIcons({
     imports: [
         IonicModule,
         TitlePartComponent,
-        ChallengeCardComponent
+        ChallengeCardComponent,
+        SettingsOptionsComponent,
+        GenericUserInfoComponent
     ]
 })
 export class HomeComponent implements OnInit {
@@ -35,7 +36,6 @@ export class HomeComponent implements OnInit {
     user = signal<GetUserDetailsDto>({})
 
     isModalOpen = false;
-    options = [1, 2, 3, 4, 5];
 
     async ngOnInit() {
         try {

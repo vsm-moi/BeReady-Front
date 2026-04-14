@@ -38,78 +38,14 @@
     <ng-template>
         <ion-header>
             <ion-toolbar>
-                <ion-buttons slot="secondary">
-                    <ion-buttons slot="start" style="--ion-color-primary: #0054E9;">
-                        <ion-back-button default-href="" (touchstart)="setOpen(false)"></ion-back-button>
-                    </ion-buttons>
-                </ion-buttons>
-                <ion-buttons slot="primary">
-                    <ion-button fill="solid" style="--background: #FFFFFF;"
-                                class="border border-gray-300 rounded-lg overflow-hidden">
-                        <ion-icon slot="icon-only" class="text-2xl text-gray-500" name="settings"></ion-icon>
-                    </ion-button>
+                <ion-buttons slot="start" style="--ion-color-primary: #0054E9;">
+                    <ion-back-button default-href="" (touchstart)="setOpen(false)"></ion-back-button>
                 </ion-buttons>
                 <ion-title>Profil</ion-title>
             </ion-toolbar>
         </ion-header>
         <ion-content class="ion-padding m-1" style="--background: #f7f6f2;">
-            <div class="rounded-lg px-5 m-3 bg-white border border-gray-200 grid grid-cols-3 items-center">
-                <div>
-                    <ion-avatar slot="start" class="w-20 h-20 p-2">
-                        <img alt=""
-                             src="https://ionicframework.com/docs/img/demos/avatar.svg"/>
-                    </ion-avatar>
-                </div>
-                <div class="col-span-2 py-3">
-                    <ion-label class="text-[15px] font-sans font-bold block">
-                        {{ user()?.firstName }} {{ user()?.name.charAt(0) }}.
-                    </ion-label>
-                    <ion-label class="text-xs font-mono block text-gray-400 mt-0.5">
-                        {{ user()?.username }}
-                    </ion-label>
-                    <ion-label
-                            class="text-[10px] font-sans font-semibold block mt-2 bg-gray-100 text-gray-500 rounded-full px-2 py-0.5 w-fit">
-                        @if (user().designationName) {
-                            ⚡ {{ user().designationName }}
-                        } @else {
-                            ⚡ En sommeil
-                        }
-                    </ion-label>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-3 px-1">
-                <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
-                    <p class="text-2xl font-black font-mono mb-0.5">{{ user().getUserStatsDto.totalChallenge }}</p>
-                    <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Défis réalisés</p>
-                </div>
-                <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
-                    <p class="text-2xl font-black font-mono mb-0.5">{{ user().getUserStatsDto.totalWin }}</p>
-                    <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Victoires</p>
-                </div>
-                <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
-                    <p class="text-2xl font-black font-mono mb-0.5">{{ user().getUserStatsDto.totalPodium }}</p>
-                    <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Podiums</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 px-1">
-                <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
-                    <p class="text-2xl font-black font-mono mb-0.5">{{ user().getUserStatsDto.totalBonusChallenge }}</p>
-                    <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Défis bonus</p>
-                </div>
-                <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
-                    <p class="text-2xl font-black font-mono mb-0.5">{{ user().getUserStatsDto.series }}×</p>
-                    <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Séries max</p>
-                </div>
-            </div>
-
-            <div class="px-1">
-                <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
-                    <p class="text-2xl font-black font-mono mb-0.5">{{ user().getUserStatsDto.score }}</p>
-                    <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Score global</p>
-                </div>
-            </div>
+            <app-generic-user-info [userInfo]="user()"></app-generic-user-info>
             <div class="mt-4">
                 <app-title-part textInfo="Succès"></app-title-part>
                 <div class="rounded-lg px-5 m-3 bg-white border border-gray-200 grid grid-cols-6 items-center">
@@ -119,39 +55,7 @@
             </div>
             <div class="mt-4">
                 <app-title-part textInfo="Paramètres de compte"></app-title-part>
-                <div class="rounded-lg px-5 m-3 bg-white border border-gray-200 items-center">
-                    <ion-list>
-                        @for (n of options; track n) {
-                            @if (n == options.length) {
-                                <ion-item lines="none">
-                                    <p class="text-sm text-red-800">Se déconnecter</p>
-                                    <ion-icon slot="end" class="text-xl text-red-800" name="logout"></ion-icon>
-                                </ion-item>
-                            } @else {
-                                <ion-item lines="full">
-                                    @switch (n) {
-                                        @case (1) {
-                                            <p class="text-sm text-gray-600">Modifier le pseudo</p>
-                                            <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
-                                        }
-                                        @case (2) {
-                                            <p class="text-sm text-gray-600">Modifier l'email</p>
-                                            <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
-                                        }
-                                        @case (3) {
-                                            <p class="text-sm text-gray-600">Modifier le mot de passe</p>
-                                            <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
-                                        }
-                                        @case (4) {
-                                            <p class="text-sm text-gray-600">Changer de désignation</p>
-                                            <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
-                                        }
-                                    }
-                                </ion-item>
-                            }
-                        }
-                    </ion-list>
-                </div>
+                <app-settings-options></app-settings-options>
             </div>
         </ion-content>
     </ng-template>
