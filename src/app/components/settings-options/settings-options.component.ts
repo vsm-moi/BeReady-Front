@@ -3,7 +3,6 @@ import {IonicModule, LoadingController, NavController} from "@ionic/angular";
 import {logOutOutline, chevronForwardOutline, chevronBack} from "ionicons/icons";
 import {addIcons} from "ionicons";
 import {AuthManageService} from "../../services/auth-manage";
-import {ModalComponent} from "../modal/modal.component";
 
 addIcons({
     'logout': logOutOutline,
