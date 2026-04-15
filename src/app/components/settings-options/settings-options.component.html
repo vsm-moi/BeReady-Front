@@ -2,7 +2,8 @@
     <ion-list>
         @for (n of options; track n) {
             @if (n == options.length) {
-                <ion-item lines="none" class="transition-all duration-200 active:[--background:#DBD8D7]" (click)="logOut()">
+                <ion-item lines="none" class="transition-all duration-200 active:[--background:#DBD8D7]"
+                          (click)="logOut()">
                     <p class="text-sm text-red-800">Se déconnecter</p>
                     <ion-icon slot="end" class="text-xl text-red-800" name="logout"></ion-icon>
                 </ion-item>
@@ -15,19 +16,22 @@
                         </ion-item>
                     }
                     @case (2) {
-                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]">
+                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]"
+                                  (click)="updateProfileState(true)">
                             <p class="text-sm text-gray-600">Modifier mes informations</p>
                             <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
                         </ion-item>
                     }
                     @case (3) {
-                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]">
+                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]"
+                                  (click)="updatePasswordState(true)">
                             <p class="text-sm text-gray-600">Modifier mon mot de passe</p>
                             <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
                         </ion-item>
                     }
                     @case (4) {
-                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]">
+                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]"
+                                  (click)="updateDesignationState(true)">
                             <p class="text-sm text-gray-600">Changer de désignation</p>
                             <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
                         </ion-item>
