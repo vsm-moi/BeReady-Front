@@ -47,6 +47,10 @@
         <ion-content class="ion-padding m-1" style="--background: #f7f6f2;">
             <app-generic-user-info [userInfo]="user()"></app-generic-user-info>
             <div class="mt-4">
+                <app-title-part textInfo="Mes participations"></app-title-part>
+                <app-challenges-accomplished [userChallenges]="userChallenge()"></app-challenges-accomplished>
+            </div>
+            <div class="mt-4">
                 <app-title-part textInfo="Succès"></app-title-part>
                 <div class="rounded-lg px-5 m-3 bg-white border border-gray-200 grid grid-cols-6 items-center">
                     <p class="col-span-5">Vous n'avez pas encore débloqué de succès</p>
@@ -56,13 +60,6 @@
             <div class="mt-4">
                 <app-title-part textInfo="Paramètres de compte"></app-title-part>
                 <app-settings-options></app-settings-options>
-            </div>
-            <div class="mt-4">
-                <app-title-part textInfo="Mes participations"></app-title-part>
-                <div class="rounded-lg px-5 m-3 bg-white border border-gray-200 grid grid-cols-6 items-center">
-                    <p class="col-span-4">Le défi</p>
-                    <p class="col-span-2">La date</p>
-                </div>
             </div>
         </ion-content>
     </ng-template>
