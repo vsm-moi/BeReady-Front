@@ -1,0 +1,25 @@
+<div class="bg-white rounded-2xl p-2">
+    <form [formGroup]="profileForm">
+        <ion-item lines="none">
+            <ion-label position="stacked">Prénom  <ion-text color="danger">*</ion-text></ion-label>
+            <ion-input placeholder="Prénom" [clearInput]="true" formControlName="firstName"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+            <ion-label position="stacked">Nom  <ion-text color="danger">*</ion-text></ion-label>
+            <ion-input placeholder="Nom de famille" [clearInput]="true" formControlName="name"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+            <ion-label position="stacked">Pseudo  <ion-text color="danger">*</ion-text></ion-label>
+            <ion-input placeholder="Nom d'utilisateur" [clearInput]="true" formControlName="username"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+            <ion-label position="stacked">Adresse email  <ion-text color="danger">*</ion-text></ion-label>
+            <ion-input placeholder="Email" type="email" [clearInput]="true" email formControlName="email"></ion-input>
+        </ion-item>
+
+        <ion-button class="mt-4" expand="block" (click)="updateUser()">Modifier</ion-button>
+    </form>
+</div>
