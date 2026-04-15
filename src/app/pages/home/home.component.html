@@ -3,7 +3,7 @@
         <ion-buttons slot="secondary">
             <ion-button fill="solid" style="--background: #F0EFE9;"
                         class="border border-gray-300 rounded-lg overflow-hidden"
-                        (touchstart)="setOpen(true)">
+                        (click)="setOpen(true)">
                 <ion-icon slot="icon-only" class="text-xl text-gray-500" name="profile"></ion-icon>
             </ion-button>
         </ion-buttons>
@@ -39,7 +39,7 @@
         <ion-header>
             <ion-toolbar>
                 <ion-buttons slot="start" style="--ion-color-primary: #0054E9;">
-                    <ion-back-button default-href="" (touchstart)="setOpen(false)"></ion-back-button>
+                    <ion-back-button default-href="" (click)="setOpen(false)"></ion-back-button>
                 </ion-buttons>
                 <ion-title>Profil</ion-title>
             </ion-toolbar>

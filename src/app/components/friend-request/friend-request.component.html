@@ -9,11 +9,11 @@
                                  src="https://ionicframework.com/docs/img/demos/avatar.svg"/>
                         </ion-avatar>
                         <ion-label class="text-xs font-mono">{{ request.username }}</ion-label>
-                        <ion-button fill="clear" (touchstart)="acceptRequest(request)">
+                        <ion-button fill="clear" (click)="acceptRequest(request)">
                             <ion-icon slot="icon-only" name="check" class="text-green-600 m-0"></ion-icon>
                         </ion-button>
                         <app-pipe></app-pipe>
-                        <ion-button fill="clear" (touchstart)="rejectRequest(request.userId)">
+                        <ion-button fill="clear" (click)="rejectRequest(request.userId)">
                             <ion-icon slot="icon-only" name="close" class="text-red-600 m-0"></ion-icon>
                         </ion-button>
                     </ion-item>
@@ -24,11 +24,11 @@
                                  src="https://ionicframework.com/docs/img/demos/avatar.svg"/>
                         </ion-avatar>
                         <ion-label class="text-xs font-mono">{{ request.username }}</ion-label>
-                        <ion-button fill="clear" (touchstart)="acceptRequest(request)">
+                        <ion-button fill="clear" (click)="acceptRequest(request)">
                             <ion-icon slot="icon-only" name="check" class="text-green-600 m-0"></ion-icon>
                         </ion-button>
                         <app-pipe></app-pipe>
-                        <ion-button fill="clear" (touchstart)="rejectRequest(request.userId)">
+                        <ion-button fill="clear" (click)="rejectRequest(request.userId)">
                             <ion-icon slot="icon-only" name="close" class="text-red-600 m-0"></ion-icon>
                         </ion-button>
                     </ion-item>

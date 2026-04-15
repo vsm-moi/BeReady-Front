@@ -2,35 +2,37 @@
     <ion-list>
         @for (n of options; track n) {
             @if (n == options.length) {
-                <ion-item lines="none">
+                <ion-item lines="none" class="transition-all duration-200 active:[--background:#DBD8D7]" (click)="logOut()">
                     <p class="text-sm text-red-800">Se déconnecter</p>
                     <ion-icon slot="end" class="text-xl text-red-800" name="logout"></ion-icon>
                 </ion-item>
             } @else {
-                <ion-item lines="full">
-                    @switch (n) {
-                        @case (1) {
+                @switch (n) {
+                    @case (1) {
+                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]">
                             <p class="text-sm text-gray-600">Ma galerie</p>
                             <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
-                        }
-                        @case (2) {
-                            <p class="text-sm text-gray-600">Modifier le pseudo</p>
+                        </ion-item>
+                    }
+                    @case (2) {
+                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]">
+                            <p class="text-sm text-gray-600">Modifier mes informations</p>
                             <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
-                        }
-                        @case (3) {
-                            <p class="text-sm text-gray-600">Modifier l'email</p>
+                        </ion-item>
+                    }
+                    @case (3) {
+                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]">
+                            <p class="text-sm text-gray-600">Modifier mon mot de passe</p>
                             <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
-                        }
-                        @case (4) {
-                            <p class="text-sm text-gray-600">Modifier le mot de passe</p>
-                            <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
-                        }
-                        @case (5) {
+                        </ion-item>
+                    }
+                    @case (4) {
+                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]">
                             <p class="text-sm text-gray-600">Changer de désignation</p>
                             <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
-                        }
+                        </ion-item>
                     }
-                </ion-item>
+                }
             }
         }
     </ion-list>
