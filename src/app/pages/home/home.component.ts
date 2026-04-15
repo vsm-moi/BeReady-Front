@@ -5,6 +5,8 @@ import {personOutline, addOutline, settingsOutline} from "ionicons/icons";
 import {TitlePartComponent} from "../../components/title-part/title-part.component";
 import {ChallengeCardComponent} from "../../components/challenge-card/challenge-card.component";
 import {
+    AchievementsService,
+    GetAchievementDto,
     GetRandomChallengeDto,
     GetUserChallengeDto,
     GetUserDetailsDto,
@@ -17,6 +19,7 @@ import {GenericUserInfoComponent} from "../../components/generic-user-info/gener
 import {
     ChallengesAccomplishedComponent
 } from "../../components/challenges-accomplished/challenges-accomplished.component";
+import {UserAchievementsComponent} from "../../components/user-achievements/user-achievements.component";
 
 addIcons({
     'profile': personOutline,
@@ -34,7 +37,8 @@ addIcons({
         ChallengeCardComponent,
         SettingsOptionsComponent,
         GenericUserInfoComponent,
-        ChallengesAccomplishedComponent
+        ChallengesAccomplishedComponent,
+        UserAchievementsComponent
     ]
 })
 export class HomeComponent implements OnInit {
@@ -42,10 +46,12 @@ export class HomeComponent implements OnInit {
     private toastCtrl = inject(ToastController);
     private usersService = inject(UsersService);
     private loadCtrl = inject(LoadingController);
+    private achievementsService = inject(AchievementsService);
 
     randomChallenge = signal<GetRandomChallengeDto>({});
     user = signal<GetUserDetailsDto>({})
     userChallenge = signal<GetUserChallengeDto[]>([]);
+    userAchievement = signal<GetAchievementDto[]>([])
 
     isModalOpen = false;
 
@@ -73,8 +79,11 @@ export class HomeComponent implements OnInit {
             try {
                 const userInfo = await firstValueFrom(this.usersService.getUserDetailsEndpoint());
                 const userChallenge = await firstValueFrom(this.usersService.getAllUserChallengesEndpoint());
+                const userAchievement = await firstValueFrom((this.achievementsService.getUserAchievementsEndpoint()));
+
                 this.user.set(userInfo);
                 this.userChallenge.set(userChallenge);
+                this.userAchievement.set(userAchievement);
             } catch {
                 const toast = await this.toastCtrl.create({
                     message: 'Impossible de charger les données du joueur',

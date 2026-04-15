@@ -50,13 +50,12 @@
                 <app-title-part textInfo="Mes participations"></app-title-part>
                 <app-challenges-accomplished [userChallenges]="userChallenge()"></app-challenges-accomplished>
             </div>
+
             <div class="mt-4">
                 <app-title-part textInfo="Succès"></app-title-part>
-                <div class="rounded-lg px-5 m-3 bg-white border border-gray-200 grid grid-cols-6 items-center">
-                    <p class="col-span-5">Vous n'avez pas encore débloqué de succès</p>
-                    <p class="col-span-1">Test</p>
-                </div>
+                <app-user-achievements [achievements]="userAchievement()"></app-user-achievements>
             </div>
+
             <div class="mt-4">
                 <app-title-part textInfo="Paramètres de compte"></app-title-part>
                 <app-settings-options></app-settings-options>
