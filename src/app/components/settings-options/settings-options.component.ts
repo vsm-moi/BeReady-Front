@@ -1,8 +1,9 @@
-import {Component, inject, signal} from '@angular/core';
+import {Component, inject, output} from '@angular/core';
 import {IonicModule, LoadingController, NavController} from "@ionic/angular";
 import {logOutOutline, chevronForwardOutline, chevronBack} from "ionicons/icons";
 import {addIcons} from "ionicons";
 import {AuthManageService} from "../../services/auth-manage";
+import {ModalComponent} from "../modal/modal.component";
 
 addIcons({
     'logout': logOutOutline,
@@ -15,7 +16,7 @@ addIcons({
     templateUrl: './settings-options.component.html',
     styleUrls: ['./settings-options.component.scss'],
     imports: [
-        IonicModule
+        IonicModule,
     ]
 })
 export class SettingsOptionsComponent {
@@ -25,23 +26,9 @@ export class SettingsOptionsComponent {
 
     options = [1, 2, 3, 4, 5];
 
-    profileState = signal<boolean>(false);
-    passwordState = signal<boolean>(false);
-    designationState = signal<boolean>(false);
+    navigate = output<'profile' | 'password' | 'designation' | 'gallery'>();
 
-    updateProfileState(state: boolean) {
-        this.profileState.set(state);
-    }
-
-    updatePasswordState(state: boolean) {
-        this.passwordState.set(state);
-    }
-
-    updateDesignationState(state: boolean) {
-        this.designationState.set(state);
-    }
-
-    async logOut(){
+    async logOut() {
         const loading = await this.loadCtrl.create({
             message: 'Déconnexion en cours...',
             spinner: 'lines-sharp-small'

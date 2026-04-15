@@ -10,28 +10,29 @@
             } @else {
                 @switch (n) {
                     @case (1) {
-                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]">
+                        <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]"
+                                  (click)="navigate.emit('gallery')">
                             <p class="text-sm text-gray-600">Ma galerie</p>
                             <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
                         </ion-item>
                     }
                     @case (2) {
                         <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]"
-                                  (click)="updateProfileState(true)">
+                                  (click)="navigate.emit('profile')">
                             <p class="text-sm text-gray-600">Modifier mes informations</p>
                             <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
                         </ion-item>
                     }
                     @case (3) {
                         <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]"
-                                  (click)="updatePasswordState(true)">
+                                  (click)="navigate.emit('password')">
                             <p class="text-sm text-gray-600">Modifier mon mot de passe</p>
                             <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
                         </ion-item>
                     }
                     @case (4) {
                         <ion-item lines="full" class="transition-all duration-200 active:[--background:#DBD8D7]"
-                                  (click)="updateDesignationState(true)">
+                                  (click)="navigate.emit('designation')">
                             <p class="text-sm text-gray-600">Changer de désignation</p>
                             <ion-icon slot="end" class="text-xl text-gray-400" name="chevron"></ion-icon>
                         </ion-item>

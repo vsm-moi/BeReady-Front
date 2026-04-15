@@ -20,12 +20,15 @@ import {
     ChallengesAccomplishedComponent
 } from "../../components/challenges-accomplished/challenges-accomplished.component";
 import {UserAchievementsComponent} from "../../components/user-achievements/user-achievements.component";
+import {ModalComponent} from "../../components/modal/modal.component";
 
 addIcons({
     'profile': personOutline,
     'add': addOutline,
     'settings': settingsOutline,
 });
+
+type View = 'menu' | 'profile' | 'password' | 'designation' | 'gallery';
 
 @Component({
     selector: 'app-home',
@@ -38,7 +41,8 @@ addIcons({
         SettingsOptionsComponent,
         GenericUserInfoComponent,
         ChallengesAccomplishedComponent,
-        UserAchievementsComponent
+        UserAchievementsComponent,
+        ModalComponent
     ]
 })
 export class HomeComponent implements OnInit {
@@ -54,6 +58,15 @@ export class HomeComponent implements OnInit {
     userAchievement = signal<GetAchievementDto[]>([])
 
     isModalOpen = false;
+    view: View = 'menu';
+
+    setView(choice: View) {
+        this.view = choice;
+    }
+
+    backToMenu() {
+        this.view = 'menu';
+    }
 
     async ngOnInit() {
         try {
