@@ -24,6 +24,7 @@ import {ModalComponent} from "../../components/modal/modal.component";
 import {ProfilFormComponent} from "../../components/profil-form/profil-form.component";
 import {PasswordFormComponent} from "../../components/password-form/password-form.component";
 import {DesignationFormComponent} from "../../components/designation-form/designation-form.component";
+import {GalleryComponent} from "../../components/gallery/gallery.component";
 
 addIcons({
     'profile': personOutline,
@@ -49,7 +50,8 @@ type View = 'menu' | 'profile' | 'password' | 'designation' | 'gallery';
         ProfilFormComponent,
         PasswordFormComponent,
         PasswordFormComponent,
-        DesignationFormComponent
+        DesignationFormComponent,
+        GalleryComponent
     ]
 })
 export class HomeComponent implements OnInit {

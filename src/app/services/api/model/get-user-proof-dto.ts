@@ -10,7 +10,6 @@
 
 
 export interface GetUserProofDto {
-    id?: number;
     proof?: string | null;
 }
 
