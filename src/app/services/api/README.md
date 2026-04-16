@@ -59,9 +59,9 @@ In your Angular project:
 
 ```typescript
 
-import { ApplicationConfig } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
-import { provideApi } from '';
+import {ApplicationConfig} from '@angular/core';
+import {provideHttpClient} from '@angular/common/http';
+import {provideApi} from '';
 
 export const appConfig: ApplicationConfig = {
     providers: [

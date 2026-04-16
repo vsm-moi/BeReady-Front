@@ -15,6 +15,7 @@ export interface GetUserDto {
     firstName?: string | null;
     name?: string | null;
     username?: string | null;
+    designationId?: number | null;
     designationName?: string | null;
     getUserStatsDto?: GetUserStatsDto | null;
 }

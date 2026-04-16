@@ -102,7 +102,8 @@
                 @case ('designation') {
                     <app-modal>
                         <div class="p-4">
-                            <p>Formulaire designation</p>
+                            <app-designation-form [user]="user()"
+                                                  (userDesignation)="user.set($event)"></app-designation-form>
                         </div>
                     </app-modal>
                 }
