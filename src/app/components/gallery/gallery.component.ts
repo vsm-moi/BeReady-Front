@@ -3,10 +3,11 @@ import {IonicModule, LoadingController, ToastController} from "@ionic/angular";
 import {GetUserProofDto, UsersService} from "../../services/api";
 import {firstValueFrom} from "rxjs";
 import {addIcons} from "ionicons";
-import {closeCircleOutline} from "ionicons/icons";
+import {closeCircleOutline, imageOutline} from "ionicons/icons";
 
 addIcons({
-    'close-circle-outline': closeCircleOutline
+    'close-circle-outline': closeCircleOutline,
+    'image': imageOutline,
 })
 
 @Component({
