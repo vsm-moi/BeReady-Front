@@ -88,7 +88,7 @@
                 @case ('profile') {
                     <app-modal>
                         <div class="p-4">
-                            <app-profil-form [user]="user()"></app-profil-form>
+                            <app-profil-form [user]="user()" (userEdited)="user.set($event)"></app-profil-form>
                         </div>
                     </app-modal>
                 }
