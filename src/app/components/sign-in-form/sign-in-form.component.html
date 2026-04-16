@@ -1,11 +1,11 @@
 <form [formGroup]="loginForm">
     <ion-item lines="none">
-        <ion-label position="stacked">Pseudo</ion-label>
+        <ion-label position="stacked" class="mb-2">Pseudo</ion-label>
         <ion-input placeholder="Nom d'utilisateur" formControlName="username"></ion-input>
     </ion-item>
 
     <ion-item lines="none">
-        <ion-label position="stacked">Mot de passe</ion-label>
+        <ion-label position="stacked" class="mb-2">Mot de passe</ion-label>
         <ion-input type="password" placeholder="MotDePasse1234" formControlName="password">
             <ion-input-password-toggle slot="end"></ion-input-password-toggle>
         </ion-input>
