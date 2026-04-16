@@ -86,7 +86,7 @@ export class ProfilFormComponent implements OnInit {
                 duration: 2000,
                 color: 'success'
             });
-            
+
             await loading2.dismiss();
             await toast.present();
         } catch {

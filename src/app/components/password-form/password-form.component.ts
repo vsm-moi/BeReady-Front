@@ -72,8 +72,6 @@ export class PasswordFormComponent {
             });
             await loading2.dismiss();
             await toast.present();
-
-            console.log(error.message);
         }
     }
 }
