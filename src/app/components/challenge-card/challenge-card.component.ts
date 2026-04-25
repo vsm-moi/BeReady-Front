@@ -21,9 +21,6 @@ export class ChallengeCardComponent {
     private toastCtrl = inject(ToastController);
     private loadCtrl = inject(LoadingController);
 
-    action = input.required<string>();
-    tag = input.required<string>();
-    color = input.required<string>();
     data = input.required<GetRandomChallengeDto>();
 
     proof = viewChild<ProofFormComponent>('proofForm');
