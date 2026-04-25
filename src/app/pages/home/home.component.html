@@ -25,7 +25,7 @@
     </div>
 
     <div class="mt-4">
-        <app-title-part textInfo="Messages"></app-title-part>
+        <app-title-part textInfo="Groupes"></app-title-part>
         <app-groups [groups]="groups()"></app-groups>
     </div>
 </ion-content>
@@ -40,7 +40,7 @@
                     </ion-button>
                 </ion-buttons>
                 <ion-title>
-                    @if (isGroupModal){
+                    @if (isGroupModal) {
                         Créer un groupe
                     } @else {
                         @switch (view) {
