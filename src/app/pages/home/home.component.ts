@@ -25,6 +25,7 @@ import {ProfilFormComponent} from "../../components/profil-form/profil-form.comp
 import {PasswordFormComponent} from "../../components/password-form/password-form.component";
 import {DesignationFormComponent} from "../../components/designation-form/designation-form.component";
 import {GalleryComponent} from "../../components/gallery/gallery.component";
+import {GroupsComponent} from "../../components/groups/groups.component";
 
 addIcons({
     'profile': personOutline,
@@ -51,7 +52,8 @@ type View = 'menu' | 'profile' | 'password' | 'designation' | 'gallery';
         PasswordFormComponent,
         PasswordFormComponent,
         DesignationFormComponent,
-        GalleryComponent
+        GalleryComponent,
+        GroupsComponent,
     ]
 })
 export class HomeComponent implements OnInit {

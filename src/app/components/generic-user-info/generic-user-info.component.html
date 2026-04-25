@@ -23,25 +23,10 @@
     </div>
 </div>
 
-<div class="grid grid-cols-3 px-1">
-    <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
-        <p class="text-2xl font-black font-mono mb-0.5">{{ userInfo().getUserStatsDto.totalChallenge }}</p>
-        <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Défis réalisés</p>
-    </div>
-    <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
-        <p class="text-2xl font-black font-mono mb-0.5">{{ userInfo().getUserStatsDto.totalWin }}</p>
-        <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Victoires</p>
-    </div>
-    <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
-        <p class="text-2xl font-black font-mono mb-0.5">{{ userInfo().getUserStatsDto.totalPodium }}</p>
-        <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Podiums</p>
-    </div>
-</div>
-
 <div class="grid grid-cols-2 px-1">
     <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
-        <p class="text-2xl font-black font-mono mb-0.5">{{ userInfo().getUserStatsDto.totalBonusChallenge }}</p>
-        <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Défis bonus</p>
+        <p class="text-2xl font-black font-mono mb-0.5">{{ userInfo().getUserStatsDto.totalChallenge }}</p>
+        <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Défis Réalisés</p>
     </div>
     <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
         <p class="text-2xl font-black font-mono mb-0.5">{{ userInfo().getUserStatsDto.series }}×</p>
@@ -51,7 +36,7 @@
 
 <div class="px-1">
     <div class="rounded-lg px-4 py-0.5 m-2 bg-white border border-gray-200">
-        <p class="text-2xl font-black font-mono mb-0.5">{{ userInfo().getUserStatsDto.score }}</p>
+        <p class="text-2xl font-black font-mono mb-0.5">{{ userInfo().getUserStatsDto.totalLikes }}</p>
         <p class="text-[11px] font-semibold font-mono text-gray-400 mt-0">Score global</p>
     </div>
 </div>

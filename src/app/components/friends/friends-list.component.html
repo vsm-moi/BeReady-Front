@@ -1,4 +1,4 @@
-@if (friends().length > 0) {
+@if (friends().length) {
     <div class="rounded-xl px-5 m-3 bg-white  font-mono border-1 border-gray-300">
         <ion-list>
             @for (friend of friends(); track friend.friendId; let i = $index) {

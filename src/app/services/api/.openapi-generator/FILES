@@ -11,6 +11,7 @@ api/friends.service.ts
 api/groups.service.ts
 api/messages.service.ts
 api/overallranking.service.ts
+api/posts.service.ts
 api/randomchallenges.service.ts
 api/users.service.ts
 configuration.ts
@@ -28,9 +29,8 @@ model/get-friend-dto.ts
 model/get-friend-request-dto.ts
 model/get-group-details-dto.ts
 model/get-group-dto.ts
-model/get-group-ranking-dto.ts
 model/get-message-dto.ts
-model/get-proof-dto.ts
+model/get-post-dto.ts
 model/get-random-challenge-dto.ts
 model/get-token-dto.ts
 model/get-user-challenge-dto.ts
@@ -45,8 +45,6 @@ model/patch-user-designation-dto.ts
 model/patch-user-password-dto.ts
 model/refresh-token-dto.ts
 model/update-user-dto.ts
-model/user-proof-request.ts
-model/user-vote-request.ts
 param.ts
 provide-api.ts
 query.params.ts
