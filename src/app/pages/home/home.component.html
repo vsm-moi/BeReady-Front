@@ -3,13 +3,14 @@
         <ion-buttons slot="secondary">
             <ion-button fill="solid" style="--background: #F0EFE9;"
                         class="border border-gray-300 rounded-lg overflow-hidden"
-                        (click)="setOpen(true)">
+                        (click)="setOpen(true, true)">
                 <ion-icon slot="icon-only" class="text-xl text-gray-500" name="profile"></ion-icon>
             </ion-button>
         </ion-buttons>
         <ion-buttons slot="primary">
             <ion-button fill="solid" style="--background: #F0EFE9;"
-                        class="border border-gray-300 rounded-lg overflow-hidden">
+                        class="border border-gray-300 rounded-lg overflow-hidden"
+                        (click)="setOpen(true, false)">
                 <ion-icon slot="icon-only" class="text-2xl text-gray-500" name="add"></ion-icon>
             </ion-button>
         </ion-buttons>
@@ -25,7 +26,7 @@
 
     <div class="mt-4">
         <app-title-part textInfo="Messages"></app-title-part>
-        <app-groups></app-groups>
+        <app-groups [groups]="groups()"></app-groups>
     </div>
 </ion-content>
 
@@ -34,26 +35,30 @@
         <ion-header>
             <ion-toolbar>
                 <ion-buttons slot="start">
-                    <ion-button fill="clear" (click)="view == 'menu' ? setOpen(false) : backToMenu()">
+                    <ion-button fill="clear" (click)="view == 'menu' ? setOpen(false, true) : backToMenu()">
                         <ion-icon name="chevron-back"></ion-icon>
                     </ion-button>
                 </ion-buttons>
                 <ion-title>
-                    @switch (view) {
-                        @case ('profile') {
-                            Modifier mon profil
-                        }
-                        @case ('password') {
-                            Mot de passe
-                        }
-                        @case ('designation') {
-                            Changer mon titre
-                        }
-                        @case ('gallery') {
-                            Ma Galerie
-                        }
-                        @default {
-                            Profil
+                    @if (isGroupModal){
+                        Créer un groupe
+                    } @else {
+                        @switch (view) {
+                            @case ('profile') {
+                                Modifier mon profil
+                            }
+                            @case ('password') {
+                                Mot de passe
+                            }
+                            @case ('designation') {
+                                Changer mon titre
+                            }
+                            @case ('gallery') {
+                                Ma Galerie
+                            }
+                            @default {
+                                Profil
+                            }
                         }
                     }
                 </ion-title>
@@ -61,52 +66,56 @@
         </ion-header>
 
         <ion-content class="ion-padding" style="--background: #f7f6f2;">
-            @switch (view) {
-                @case ('menu') {
-                    <app-generic-user-info [userInfo]="user()"></app-generic-user-info>
-                    <div class="mt-4">
-                        <app-title-part textInfo="Mes participations"></app-title-part>
-                        <app-challenges-accomplished
-                                [userChallenges]="userChallenge()"></app-challenges-accomplished>
-                    </div>
+            @if (isGroupModal) {
+                <app-group-form (newGroup)="updateGroup($event)"></app-group-form>
+            } @else {
+                @switch (view) {
+                    @case ('menu') {
+                        <app-generic-user-info [userInfo]="user()"></app-generic-user-info>
+                        <div class="mt-4">
+                            <app-title-part textInfo="Mes participations"></app-title-part>
+                            <app-challenges-accomplished
+                                    [userChallenges]="userChallenge()"></app-challenges-accomplished>
+                        </div>
 
-                    <div class="mt-4">
-                        <app-title-part textInfo="Succès"></app-title-part>
-                        <app-user-achievements [achievements]="userAchievement()"></app-user-achievements>
-                    </div>
+                        <div class="mt-4">
+                            <app-title-part textInfo="Succès"></app-title-part>
+                            <app-user-achievements [achievements]="userAchievement()"></app-user-achievements>
+                        </div>
 
-                    <div class="mt-4">
-                        <app-title-part textInfo="Paramètres de compte"></app-title-part>
-                        <app-settings-options (navigate)="setView($event)"></app-settings-options>
-                    </div>
-                }
-                @case ('profile') {
-                    <app-modal>
-                        <div class="p-4">
-                            <app-profil-form [user]="user()" (userEdited)="user.set($event)"></app-profil-form>
+                        <div class="mt-4">
+                            <app-title-part textInfo="Paramètres de compte"></app-title-part>
+                            <app-settings-options (navigate)="setView($event)"></app-settings-options>
                         </div>
-                    </app-modal>
-                }
-                @case ('password') {
-                    <app-modal>
-                        <div class="p-4">
-                            <app-password-form></app-password-form>
-                        </div>
-                    </app-modal>
-                }
-                @case ('designation') {
-                    <app-modal>
-                        <div class="p-4">
-                            <app-designation-form [user]="user()"
-                                                  (userDesignation)="user.set($event)">
-                            </app-designation-form>
-                        </div>
-                    </app-modal>
-                }
-                @case ('gallery') {
-                    <app-modal>
-                        <app-gallery></app-gallery>
-                    </app-modal>
+                    }
+                    @case ('profile') {
+                        <app-modal>
+                            <div class="p-4">
+                                <app-profil-form [user]="user()" (userEdited)="user.set($event)"></app-profil-form>
+                            </div>
+                        </app-modal>
+                    }
+                    @case ('password') {
+                        <app-modal>
+                            <div class="p-4">
+                                <app-password-form></app-password-form>
+                            </div>
+                        </app-modal>
+                    }
+                    @case ('designation') {
+                        <app-modal>
+                            <div class="p-4">
+                                <app-designation-form [user]="user()"
+                                                      (userDesignation)="user.set($event)">
+                                </app-designation-form>
+                            </div>
+                        </app-modal>
+                    }
+                    @case ('gallery') {
+                        <app-modal>
+                            <app-gallery></app-gallery>
+                        </app-modal>
+                    }
                 }
             }
         </ion-content>

@@ -1,0 +1,38 @@
+<div class="bg-white rounded-xl p-5 shadow-sm border border-gray-200">
+    <form [formGroup]="groupForm">
+        <ion-label class="text-xs text-gray-500 mb-1 block">
+            Nom du groupe
+            <ion-text color="danger">*</ion-text>
+        </ion-label>
+        <ion-item lines="none" class="rounded-xl border border-gray-200">
+            <ion-input placeholder="Nom de ton groupe"
+                       [clearInput]="true"
+                       formControlName="label"
+                       class="text-gray-800">
+            </ion-input>
+        </ion-item>
+
+        <div class="space-y-3 mt-4 max-h-[50vh] overflow-y-auto">
+            <ion-label class="text-sm text-gray-500 block">
+                Ajouter des amis dans le groupe
+            </ion-label>
+
+            @for (friend of friends(); track friend.friendId) {
+                <ion-item lines="none" class="rounded-lg border border-gray-100">
+                    <ion-checkbox class="text-sm text-gray-700"
+                                  [checked]="groupForm.value.userGroups?.includes(friend.friendId)"
+                                  (ionChange)="selectFriends($event, friend.friendId)">
+                        {{ friend.username }}
+                    </ion-checkbox>
+                </ion-item>
+            }
+        </div>
+
+        <ion-button expand="block"
+                    class="mt-6 rounded-xl font-medium"
+                    style="--background: #1f2937;"
+                    (click)="createGroup()">
+            Créer un groupe
+        </ion-button>
+    </form>
+</div>
