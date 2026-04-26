@@ -1,20 +1,38 @@
 <ion-header>
     <ion-toolbar>
-        <ion-buttons slot="secondary">
-            <ion-button fill="solid" style="--background: #F0EFE9;"
-                        class="border border-gray-300 rounded-lg overflow-hidden"
-                        (click)="setOpen(true, true)">
-                <ion-icon slot="icon-only" class="text-xl text-gray-500" name="profile"></ion-icon>
-            </ion-button>
-        </ion-buttons>
-        <ion-buttons slot="primary">
-            <ion-button fill="solid" style="--background: #F0EFE9;"
-                        class="border border-gray-300 rounded-lg overflow-hidden"
-                        (click)="setOpen(true, false)">
-                <ion-icon slot="icon-only" class="text-2xl text-gray-500" name="add"></ion-icon>
-            </ion-button>
-        </ion-buttons>
-        <ion-title class="font-mono">BeReady</ion-title>
+        @if (groupSelected()) {
+            <ion-buttons slot="start">
+                <ion-button fill="clear" (click)="backToHome()">
+                    <ion-icon name="chevron-back"></ion-icon>
+                </ion-button>
+            </ion-buttons>
+            <ion-buttons slot="primary">
+                <ion-button fill="solid" style="--background: #F0EFE9;"
+                            class="border border-gray-300 rounded-lg overflow-hidden"
+                            (click)="groupInfo = true">
+                    <ion-icon slot="icon-only" class="text-2xl text-gray-500" name="info"></ion-icon>
+                </ion-button>
+            </ion-buttons>
+            <ion-title>
+                {{ groupSelected().label }}
+            </ion-title>
+        } @else {
+            <ion-buttons slot="secondary">
+                <ion-button fill="solid" style="--background: #F0EFE9;"
+                            class="border border-gray-300 rounded-lg overflow-hidden"
+                            (click)="setOpen(true, true)">
+                    <ion-icon slot="icon-only" class="text-xl text-gray-500" name="profile"></ion-icon>
+                </ion-button>
+            </ion-buttons>
+            <ion-buttons slot="primary">
+                <ion-button fill="solid" style="--background: #F0EFE9;"
+                            class="border border-gray-300 rounded-lg overflow-hidden"
+                            (click)="setOpen(true, false)">
+                    <ion-icon slot="icon-only" class="text-2xl text-gray-500" name="add"></ion-icon>
+                </ion-button>
+            </ion-buttons>
+            <ion-title class="font-mono">BeReady</ion-title>
+        }
     </ion-toolbar>
 </ion-header>
 
@@ -26,8 +44,14 @@
 
     <div class="mt-4">
         <app-title-part textInfo="Groupes"></app-title-part>
-        <app-groups [groups]="groups()"></app-groups>
+        <app-groups [groups]="groups()" (group)="groupSelected.set($event)"></app-groups>
     </div>
+
+    @if (groupSelected()){
+        <app-modal>
+            test
+        </app-modal>
+    }
 </ion-content>
 
 <ion-modal [isOpen]="isModalOpen">
@@ -118,6 +142,23 @@
                     }
                 }
             }
+        </ion-content>
+    </ng-template>
+</ion-modal>
+
+
+<ion-modal [isOpen]="groupInfo">
+    <ng-template>
+        <ion-header>
+            <ion-toolbar>
+                <ion-title>Infos du groupe</ion-title>
+                <ion-buttons slot="start" style="--ion-color-primary: #0054E9;">
+                    <ion-back-button default-href="" (click)="groupInfo = false"></ion-back-button>
+                </ion-buttons>
+            </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding" style="--background: #f7f6f2;">
+            <app-group-info [groupSelected]="groupSelected()"></app-group-info>
         </ion-content>
     </ng-template>
 </ion-modal>

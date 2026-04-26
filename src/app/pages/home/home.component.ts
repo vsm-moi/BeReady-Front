@@ -1,12 +1,12 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
-import {IonicModule, LoadingController, ModalController, ToastController} from "@ionic/angular";
+import {IonicModule, LoadingController, NavController, ToastController} from "@ionic/angular";
 import {addIcons} from "ionicons";
-import {personOutline, addOutline, settingsOutline} from "ionicons/icons";
+import {personOutline, addOutline, settingsOutline, informationCircleOutline} from "ionicons/icons";
 import {TitlePartComponent} from "../../components/title-part/title-part.component";
 import {ChallengeCardComponent} from "../../components/challenge-card/challenge-card.component";
 import {
     AchievementsService, CreateGroupDto,
-    GetAchievementDto, GetGroupDto,
+    GetAchievementDto, GetGroupDetailsDto, GetGroupDto,
     GetRandomChallengeDto,
     GetUserChallengeDto,
     GetUserDetailsDto, GroupsService,
@@ -27,14 +27,16 @@ import {DesignationFormComponent} from "../../components/designation-form/design
 import {GalleryComponent} from "../../components/gallery/gallery.component";
 import {GroupsComponent} from "../../components/groups/groups.component";
 import {GroupFormComponent} from "../../components/group-form/group-form.component";
+import {GroupInfoComponent} from "../../components/group-info/group-info.component";
 
 addIcons({
     'profile': personOutline,
     'add': addOutline,
     'settings': settingsOutline,
+    'info': informationCircleOutline
 });
 
-type View = 'menu' | 'profile' | 'password' | 'designation' | 'gallery';
+type View = 'menu' | 'profile' | 'password' | 'designation' | 'gallery' | 'group';
 
 @Component({
     selector: 'app-home',
@@ -56,6 +58,7 @@ type View = 'menu' | 'profile' | 'password' | 'designation' | 'gallery';
         GalleryComponent,
         GroupsComponent,
         GroupFormComponent,
+        GroupInfoComponent,
     ]
 })
 export class HomeComponent implements OnInit {
@@ -65,15 +68,18 @@ export class HomeComponent implements OnInit {
     private loadCtrl = inject(LoadingController);
     private achievementsService = inject(AchievementsService);
     private groupsService = inject(GroupsService);
+    private navCtrl = inject(NavController);
 
     randomChallenge = signal<GetRandomChallengeDto>({});
     user = signal<GetUserDetailsDto>({})
     userChallenge = signal<GetUserChallengeDto[]>([]);
     userAchievement = signal<GetAchievementDto[]>([])
     groups = signal<GetGroupDto[]>([])
+    groupSelected = signal<GetGroupDetailsDto | null>(null);
 
     isModalOpen = false;
     isGroupModal = false;
+    groupInfo = false;
     view: View = 'menu';
 
     setView(choice: View) {
@@ -137,5 +143,10 @@ export class HomeComponent implements OnInit {
     async updateGroup(newGroup: CreateGroupDto) {
         this.groups.update(x => [...x, newGroup])
         await this.setOpen(false, true);
+    }
+
+    async backToHome() {
+        this.groupSelected.set(null);
+        await this.navCtrl.navigateRoot('/home');
     }
 }
