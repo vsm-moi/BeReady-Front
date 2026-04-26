@@ -69,7 +69,7 @@ export class GroupInfoComponent implements OnInit {
         await loading.dismiss();
     }
 
-    async leaveGroup(){
+    async leaveGroup() {
         const loading = await this.loadCtrl.create({
             message: 'Chargement...',
             spinner: 'lines-sharp-small'
@@ -95,9 +95,10 @@ export class GroupInfoComponent implements OnInit {
         await loading.dismiss();
     }
 
-    addToGroup(){}
+    addToGroup() {
+    }
 
-    async deleteGroup(){
+    async deleteGroup() {
         const loading = await this.loadCtrl.create({
             message: 'Suppression...',
             spinner: 'lines-sharp-small'
@@ -123,7 +124,7 @@ export class GroupInfoComponent implements OnInit {
         await loading.dismiss();
     }
 
-    async promoteUser(id: number){
+    async promoteUser(id: number) {
         const loading = await this.loadCtrl.create({
             message: 'Promotion...',
             spinner: 'lines-sharp-small'

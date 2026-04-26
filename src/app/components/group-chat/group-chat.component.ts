@@ -1,14 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 
 @Component({
-  selector: 'app-group-chat',
-  templateUrl: './group-chat.component.html',
-  styleUrls: ['./group-chat.component.scss'],
+    selector: 'app-group-chat',
+    templateUrl: './group-chat.component.html',
+    styleUrls: ['./group-chat.component.scss'],
 })
-export class GroupChatComponent  implements OnInit {
+export class GroupChatComponent implements OnInit {
 
-  constructor() { }
+    constructor() {
+    }
 
-  ngOnInit() {}
+    ngOnInit() {
+    }
 
 }

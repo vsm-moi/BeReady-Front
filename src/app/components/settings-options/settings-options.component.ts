@@ -45,7 +45,7 @@ export class SettingsOptionsComponent {
         await loading.dismiss();
     }
 
-    async deleteUser(){
+    async deleteUser() {
         const loading = await this.loadCtrl.create({
             message: 'Déconnexion en cours...',
             spinner: 'lines-sharp-small'
