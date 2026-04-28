@@ -149,4 +149,8 @@ export class HomeComponent implements OnInit {
         this.groupSelected.set(null);
         await this.navCtrl.navigateRoot('/home');
     }
+
+    removeGroup(groupId: number) {
+        this.groups.update(x => x.filter(g => g.id !== groupId));
+    }
 }
