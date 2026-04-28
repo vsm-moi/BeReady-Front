@@ -140,7 +140,7 @@ export class HomeComponent implements OnInit {
         this.isModalOpen = isOpen;
     }
 
-    async updateGroup(newGroup: CreateGroupDto) {
+    async updateGroup(newGroup: GetGroupDto) {
         this.groups.update(x => [...x, newGroup])
         await this.setOpen(false, true);
     }
