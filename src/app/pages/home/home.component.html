@@ -50,6 +50,7 @@
     @if (groupSelected()) {
         <app-modal>
             <app-message [groupId]="groupSelected().id"></app-message>
+            <app-message-form></app-message-form>
         </app-modal>
     }
 </ion-content>

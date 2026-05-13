@@ -29,6 +29,7 @@ import {GroupsComponent} from "../../components/groups/groups.component";
 import {GroupFormComponent} from "../../components/group-form/group-form.component";
 import {GroupInfoComponent} from "../../components/group-info/group-info.component";
 import {MessageComponent} from "../../components/message/message.component";
+import {MessageFormComponent} from "../../components/message-form/message-form.component";
 
 addIcons({
     'profile': personOutline,
@@ -61,6 +62,7 @@ type View = 'menu' | 'profile' | 'password' | 'designation' | 'gallery' | 'group
         GroupFormComponent,
         GroupInfoComponent,
         MessageComponent,
+        MessageFormComponent,
     ]
 })
 export class HomeComponent implements OnInit {
