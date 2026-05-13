@@ -1,7 +1,7 @@
-<form [formGroup]="messageForm" class="relative">
-    <ion-item lines="none" class="rounded-2xl border border-stone-200 fixed bottom-4 left-4 right-4">
-        <ion-input placeholder="Envoyer un message ..." formControlName="libelle"></ion-input>
-        <ion-button style="--background: white">
+<form [formGroup]="messageForm">
+    <ion-item lines="none" class="rounded-2xl border border-stone-200 mt-2">
+        <ion-input placeholder="Envoyer un message..." formControlName="libelle"></ion-input>
+        <ion-button style="--background: white" (click)="sendMessageOnGroup()">
             <ion-icon name="send-outline" class="text-xl text-stone-400"></ion-icon>
         </ion-button>
     </ion-item>

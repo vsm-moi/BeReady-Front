@@ -1,6 +1,6 @@
 import {inject, Injectable, signal} from '@angular/core';
 import {FriendsService, GetFriendDto, GetFriendRequestDto} from "./api";
-import {LoadingController, ToastController} from "@ionic/angular";
+import {ToastController} from "@ionic/angular";
 import {firstValueFrom} from "rxjs";
 
 @Injectable({
