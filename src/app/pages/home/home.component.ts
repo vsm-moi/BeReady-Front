@@ -5,8 +5,7 @@ import {personOutline, addOutline, settingsOutline, informationCircleOutline} fr
 import {TitlePartComponent} from "../../components/title-part/title-part.component";
 import {ChallengeCardComponent} from "../../components/challenge-card/challenge-card.component";
 import {
-    AchievementsService, CreateGroupDto,
-    GetAchievementDto, GetGroupDetailsDto, GetGroupDto,
+    AchievementsService, GetAchievementDto, GetGroupDetailsDto, GetGroupDto,
     GetRandomChallengeDto,
     GetUserChallengeDto,
     GetUserDetailsDto, GroupsService,
@@ -29,7 +28,6 @@ import {GroupsComponent} from "../../components/groups/groups.component";
 import {GroupFormComponent} from "../../components/group-form/group-form.component";
 import {GroupInfoComponent} from "../../components/group-info/group-info.component";
 import {MessageComponent} from "../../components/message/message.component";
-import {MessageFormComponent} from "../../components/message-form/message-form.component";
 
 addIcons({
     'profile': personOutline,
@@ -62,7 +60,6 @@ type View = 'menu' | 'profile' | 'password' | 'designation' | 'gallery' | 'group
         GroupFormComponent,
         GroupInfoComponent,
         MessageComponent,
-        MessageFormComponent,
     ]
 })
 export class HomeComponent implements OnInit {
