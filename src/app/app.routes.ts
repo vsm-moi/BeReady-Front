@@ -14,7 +14,7 @@ export const routes: Routes = [
             },
             {
                 path: 'groups',
-                loadComponent: () => import('./pages/groups/groups.component').then(m => m.GroupsComponent)
+                loadComponent: () => import('./pages/publication/publication.component').then(m => m.PublicationComponent)
             },
             {
                 path: 'ranking',

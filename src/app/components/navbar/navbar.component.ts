@@ -1,12 +1,12 @@
 import {Component} from '@angular/core';
 import {IonicModule} from "@ionic/angular";
 import {addIcons} from 'ionicons';
-import {homeOutline, peopleOutline, chatbubblesOutline, statsChartOutline} from 'ionicons/icons';
+import {homeOutline, peopleOutline, globeOutline, statsChartOutline} from 'ionicons/icons';
 
 addIcons({
     'home-outline': homeOutline,
     'people-outline': peopleOutline,
-    'chatbubbles-outline': chatbubblesOutline,
+    'globe-outline': globeOutline,
     'stats-chart-outline': statsChartOutline
 });
 
