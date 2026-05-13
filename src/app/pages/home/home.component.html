@@ -49,7 +49,7 @@
 
     @if (groupSelected()) {
         <app-modal>
-            test
+            <app-message [groupId]="groupSelected().id"></app-message>
         </app-modal>
     }
 </ion-content>

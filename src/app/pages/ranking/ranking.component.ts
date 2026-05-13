@@ -11,16 +11,12 @@ import {firstValueFrom} from "rxjs";
         IonicModule
     ]
 })
-export class RankingComponent implements OnInit {
+export class RankingComponent {
     private overallRankingService = inject(OverallrankingService);
     private loadCtrl = inject(LoadingController);
     private toastCtrl = inject(ToastController);
 
     users = signal<GetUserDto[]>([]);
-
-    async ngOnInit() {
-        await this.fetchUsers();
-    }
 
     async ionViewWillEnter() {
         await this.fetchUsers();

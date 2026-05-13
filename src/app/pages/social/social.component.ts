@@ -24,22 +24,9 @@ addIcons({
         SearchFriendComponent
     ]
 })
-export class SocialComponent implements OnInit {
+export class SocialComponent {
     private friendsState = inject(FriendsStateService);
     private loadCtrl = inject(LoadingController);
-
-    async ngOnInit() {
-        const loading = await this.loadCtrl.create({
-            message: 'Chargement...',
-            spinner: 'lines-sharp-small'
-        });
-        await loading.present();
-
-        await this.friendsState.fetchFriendsRequest();
-        await this.friendsState.fetchFriends();
-
-        await loading.dismiss();
-    }
 
     async ionViewWillEnter() {
         const loading = await this.loadCtrl.create({
