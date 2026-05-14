@@ -3,6 +3,13 @@ import {IonicModule, LoadingController, ToastController} from "@ionic/angular";
 import {GetPostDto, PostsService} from "../../services/api";
 import {firstValueFrom} from "rxjs";
 import {PostComponent} from "../../components/post/post.component";
+import {planet, moonOutline} from 'ionicons/icons';
+import {addIcons} from "ionicons";
+
+addIcons({
+    "planet": planet,
+    "moon-outline": moonOutline,
+})
 
 @Component({
     selector: 'app-publication',
