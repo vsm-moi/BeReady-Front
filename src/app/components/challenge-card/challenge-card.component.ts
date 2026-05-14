@@ -4,6 +4,11 @@ import {GetRandomChallengeDto, RandomchallengesService} from "../../services/api
 import {firstValueFrom} from "rxjs";
 import {TooltipComponent} from "../tooltip/tooltip.component";
 import {ProofFormComponent} from "../proof-form/proof-form.component";
+import {addIcons} from "ionicons";
+import {checkmarkCircleOutline} from "ionicons/icons";
+addIcons({
+    "checkmark-circle": checkmarkCircleOutline,
+})
 
 @Component({
     selector: 'app-challenge-card',
@@ -20,8 +25,7 @@ export class ChallengeCardComponent {
     private toastCtrl = inject(ToastController);
     private loadCtrl = inject(LoadingController);
 
-    data = input.required<GetRandomChallengeDto>();
-
+    challenge = input.required<GetRandomChallengeDto>();
     proof = viewChild<ProofFormComponent>('proofForm');
 
     isModalOpen = false;
