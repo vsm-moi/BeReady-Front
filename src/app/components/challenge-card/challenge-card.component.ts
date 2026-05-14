@@ -6,6 +6,7 @@ import {TooltipComponent} from "../tooltip/tooltip.component";
 import {ProofFormComponent} from "../proof-form/proof-form.component";
 import {addIcons} from "ionicons";
 import {checkmarkCircleOutline} from "ionicons/icons";
+
 addIcons({
     "checkmark-circle": checkmarkCircleOutline,
 })

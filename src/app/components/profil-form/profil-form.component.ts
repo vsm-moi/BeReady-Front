@@ -90,7 +90,7 @@ export class ProfilFormComponent implements OnInit {
 
             await loading2.dismiss();
             await toast.present();
-        } catch(e) {
+        } catch (e) {
             const toast = await this.toastCtrl.create({
                 message: e.error ?? 'Modification impossible',
                 duration: 2000,
