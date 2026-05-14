@@ -104,7 +104,7 @@ export class LoginComponent implements OnInit {
             return true;
         } catch (e) {
             const toast = await this.toastCtrl.create({
-                message: 'Email ou mot de passe incorrect',
+                message: e.error ?? 'Email ou mot de passe incorrect',
                 duration: 2000,
                 color: 'danger'
             });

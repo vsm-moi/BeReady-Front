@@ -99,7 +99,7 @@ export class HomeComponent implements OnInit {
             this.groups.set(groups);
         } catch {
             const toast = await this.toastCtrl.create({
-                message: 'Impossible de générer un défi aléatoire',
+                message: 'Impossible de générer un défi',
                 duration: 2000,
                 color: 'danger'
             });
