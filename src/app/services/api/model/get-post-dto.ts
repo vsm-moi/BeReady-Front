@@ -15,6 +15,7 @@ export interface GetPostDto {
     creationDate?: string;
     likes?: number;
     isLiked?: boolean;
+    proof?: string | null;
     userId?: number;
     username?: string | null;
 }

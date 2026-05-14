@@ -1,10 +1,9 @@
-import {Component, inject, input, signal, viewChild} from '@angular/core';
+import {Component, inject, input, viewChild} from '@angular/core';
 import {IonicModule, LoadingController, ToastController} from "@ionic/angular";
 import {GetRandomChallengeDto, RandomchallengesService} from "../../services/api";
 import {firstValueFrom} from "rxjs";
 import {TooltipComponent} from "../tooltip/tooltip.component";
 import {ProofFormComponent} from "../proof-form/proof-form.component";
-import {SignOnFormComponent} from "../sign-on-form/sign-on-form.component";
 
 @Component({
     selector: 'app-challenge-card',
@@ -60,10 +59,10 @@ export class ChallengeCardComponent {
                 color: 'success'
             });
             await toast.present();
-        } catch {
+        } catch (e) {
             this.isModalOpen = false;
             const toast = await this.toastCtrl.create({
-                message: 'Tu as déjà déposé une preuve pour ce défi',
+                message: e.error ?? "Impossible de déposer une preuve",
                 duration: 2000,
                 color: 'danger'
             });
