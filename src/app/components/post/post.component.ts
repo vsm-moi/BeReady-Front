@@ -55,21 +55,22 @@ export class PostComponent implements OnInit {
     }
 
     async likePost(postId: number) {
-        this.localPosts.update(x => x.map(x => x.id != postId ? x :{
+        this.localPosts.update(x => x.map(x => x.id != postId ? x : {
             ...x,
             likes: x.isLiked ? x.likes - 1 : x.likes + 1,
             isLiked: !x.isLiked
         }));
 
-        const loading = await this.loadCtrl.create({
-            message: 'Chargement...',
-            spinner: 'lines-sharp-small'
-        });
-        await loading.present();
-
         try {
             await firstValueFrom(this.postsService.patchLikeEndpoint(postId));
+            this.postsFriends.set(this.localPosts());
         } catch {
+            this.localPosts.update(x => x.map(x => x.id != postId ? x : {
+                ...x,
+                likes: x.isLiked ? x.likes + 1 : x.likes - 1,
+                isLiked: !x.isLiked
+            }));
+
             const toast = await this.toastCtrl.create({
                 message: 'Impossible d\'aimer ce contenu',
                 duration: 2000,
@@ -77,6 +78,5 @@ export class PostComponent implements OnInit {
             });
             await toast.present();
         }
-        await loading.dismiss();
     }
 }
