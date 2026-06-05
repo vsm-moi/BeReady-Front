@@ -3,7 +3,7 @@
         <div class="bg-white rounded-lg p-2 shadow-sm border border-gray-200 overflow-scroll max-h-full">
             <div class="grid grid-cols-4 gap-3">
                 @for (p of proofs(); track p) {
-                    <img [src]="'data:image/jpeg;base64,' + p.proof"
+                    <img [src]="p.proof"
                          class="w-20 h-20 object-cover"
                          alt=""
                          (click)="openProof(p.proof)"
@@ -18,7 +18,7 @@
                 <ion-icon name="close-circle-outline"></ion-icon>
             </button>
 
-            <img [src]="'data:image/jpeg;base64,' + selectedProof()"
+            <img [src]="selectedProof()"
                  class="w-[90%] h-[90%] object-cover rounded-md mt-10"
                  alt=""
             />
